@@ -8,7 +8,7 @@ I'll use here as support the exemple of Rust but it works about the same in othe
 
 Some parts can be changed, see [variants](#variants).
 
-Thanks to w8grady for the `vim --servername` initial idea.
+Thanks to @w8grady for the `vim --servername` initial idea.
 
 # Goals
 
@@ -43,9 +43,11 @@ key = "ctrl-e"
 execution = "nvr --remote {file}"
 leave_broot = false
 ```
-Of course you can define another triggering key.
+You can define another triggering key.
 
-## neovim launch alias
+## neovim
+
+Install [neovim-remote](https://github.com/mhinz/neovim-remote).
 
 In ~/.bash_aliases:
 
@@ -57,6 +59,14 @@ alias ee="NVIM_LISTEN_ADDRESS=/tmp/nvimsocket nvim"
 
 ## rust check on save
 
+In ~/.bash_aliases
+
+```
+alias cck="cargo watch -s 'cargo check --color always 2>&1 | head -n 50'"
+```
+
+This uses cargo-watch. I use similar shorcuts for other languages like Go or Javascript linting.
+
 # Example Launch
 
 In terminator do `ctrl-shift-t` to open a new tab, then type `c bro` then `<enter>` (thanks to scm-breeze).
@@ -65,10 +75,13 @@ Launch broot with `br` or `br src`.
 
 `ctrl-shift-e` to open a terminal right of broot.
 
-`ee` + `<enter>` to launch neovim as server
+`ee` + `<enter>` to launch neovim as server.
 
+`ctrl-shift-e` to open another terminal to the right.
 
+`cck` + `<enter>` to launch the check on save.
 
+(I rarely launch the third one immediately, only when I feel like I want a check on save)
 
 # Requirements / Installation
 
