@@ -13,7 +13,7 @@ Thanks to @w8grady for the `vim --servername` initial idea.
 # Goals
 
 * keep open broot and neovim side to side and use broot as tree viewer and opener for vim
-* have a flexible setup: broot, neovim and terminator are basic tools that you should keep using as you do, this new combinations isn't a different world and doesn't have to feel as an IDE
+* have a flexible setup: broot, neovim and terminator are basic tools that you should keep using as you do, this new combinations isn't a different world
 * Keep neovim uncluttered, don't prevent the shortcuts you already use for navigation and opening
 
 # Predating uses of broot + neovim
@@ -25,6 +25,7 @@ I expect to keep those two habits:
 # Common terminals layout
 
 ![terminals layout](https://miaou.dystroy.org/file-host/13c21f5f80b7eac86931e17f.png)
+[full size image](https://miaou.dystroy.org/file-host/13c21f5f80b7eac86931e17f.png)
 
 The most important and common terminals here are:
 * the navigation terminal, left, open on broot
@@ -62,10 +63,10 @@ alias ee="NVIM_LISTEN_ADDRESS=/tmp/nvimsocket nvim"
 In ~/.bash_aliases
 
 ```
-alias cck="cargo watch -s 'cargo check --color always 2>&1 | head -n 50'"
+alias cck="cargo watch -s 'cargo check --color always 2>&1 | head -n $(($(tput lines) - 5))'"
 ```
 
-This uses cargo-watch. I use similar shorcuts for other languages like Go or Javascript linting.
+This uses [cargo-watch](https://github.com/passcod/cargo-watch) to run a `cargo check` when a file changes and show the head of the result (so that you don't have to go to that terminal to read). I use similar shorcuts for other languages like Go or Javascript linting.
 
 # Example Launch
 
