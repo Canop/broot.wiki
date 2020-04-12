@@ -1,0 +1,89 @@
+# Introduction
+
+I document here the new setup I'm tuning in which I combine broot, neovim and terminator for enjoyable coding.
+
+Both the setup and the document are WIP.
+
+I'll use here as support the exemple of Rust but it works about the same in other environnements.
+
+Some parts can be changed, see [variants](#variants).
+
+Thanks to w8grady for the `vim --servername` initial idea.
+
+# Goals
+
+* keep open broot and neovim side to side and use broot as tree viewer and opener for vim
+* have a flexible setup: broot, neovim and terminator are basic tools that you should keep using as you do, this new combinations isn't a different world and doesn't have to feel as an IDE
+* Keep neovim uncluttered, don't prevent the shortcuts you already use for navigation and opening
+
+# Predating uses of broot + neovim
+
+I expect to keep those two habits:
+* start `br`, navigate to a file, then do `:e` which opens it in neovim, replacing broot, then do my coding session in there
+* start `br`, navigate to a file, hit `<enter>` which opens it in a new terminal (a new window) for short edition, hit `:x` in neovim which closes the terminal and brings me back to broot.
+
+# Common terminals layout
+
+![terminals layout](https://miaou.dystroy.org/file-host/13c21f5f80b7eac86931e17f.png)
+
+The most important and common terminals here are:
+* the navigation terminal, left, open on broot
+* neovim, middle
+* a compilation / test terminal on right. Here it does a check of the code on save of the code 
+
+# Preparation / configuration
+
+## broot
+
+In broot conf.toml file:
+
+```
+[[verbs]]
+key = "ctrl-e"
+execution = "nvr --remote {file}"
+leave_broot = false
+```
+Of course you can define another triggering key.
+
+## neovim launch alias
+
+In ~/.bash_aliases:
+
+```
+alias ee="NVIM_LISTEN_ADDRESS=/tmp/nvimsocket nvim"
+```
+
+(adapt for your prefered shell)
+
+## rust check on save
+
+# Example Launch
+
+In terminator do `ctrl-shift-t` to open a new tab, then type `c bro` then `<enter>` (thanks to scm-breeze).
+
+Launch broot with `br` or `br src`.
+
+`ctrl-shift-e` to open a terminal right of broot.
+
+`ee` + `<enter>` to launch neovim as server
+
+
+
+
+# Requirements / Installation
+
+*todo*
+
+# TODO
+
+* make it easy to have several parallel sessions
+
+# Variants
+
+## vim instead of neovim
+
+This should be even easier than with neovim as vim has the `--servername` parameter
+
+## tmux or screen instead of terminator
+
+I prefer terminator on the desktop because of its real terminals, scrollbars, copy-pasting, sane shortcuts, etc. but screen and tmux have a more advanced session system which might be convenient for easier opening of the setup.
