@@ -1,6 +1,6 @@
 # Introduction
 
-I document here the new setup I'm tuning in which I combine broot, neovim and terminator for enjoyable coding.
+I document here the new setup I'm tuning in which I combine broot, neovim and terminator.
 
 Both the setup and the document are WIP.
 
@@ -82,7 +82,7 @@ Launch broot with `br` or `br src`.
 
 `cck` + `<enter>` to launch the check on save.
 
-(I rarely launch the third one immediately, only when I feel like I want a check on save)
+(I rarely launch the third one immediately, only when needed)
 
 
 # TODO
