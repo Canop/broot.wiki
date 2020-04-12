@@ -83,9 +83,6 @@ Launch broot with `br` or `br src`.
 
 (I rarely launch the third one immediately, only when I feel like I want a check on save)
 
-# Requirements / Installation
-
-*todo*
 
 # TODO
 
