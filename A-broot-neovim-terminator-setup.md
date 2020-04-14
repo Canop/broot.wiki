@@ -84,6 +84,11 @@ Launch broot with `br` or `br src`.
 
 (I rarely launch the third one immediately, only when needed)
 
+# Limits
+
+* selection done inside vim doesn't change the broot panel (which may be a good thing)
+* going to the broot panel is done with the terminator shorcut (alt-leftarrow), which is OK
+* going to the vim panel is manually done (alt-rightarrow), which is regrettable
 
 # TODO
 
