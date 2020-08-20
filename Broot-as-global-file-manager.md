@@ -31,7 +31,7 @@ Hooks for some popular shells:
 #### zsh
 
 ```
-chpwd(){ ( broot --send global "$PWD" & ) > /dev/null 2>&1 }
+chpwd(){ ( broot --send GLOBAL_FM "$PWD" & ) > /dev/null 2>&1 }
 ```
 
 #### Powershell
@@ -41,7 +41,7 @@ Remove-Alias cd
 function cd()
 {
 	Set-Location @args
-	broot --send global (Get-Location)
+	broot --send GLOBAL_FM (Get-Location)
 }
 ```
 
@@ -53,7 +53,7 @@ From here on, all `cd` invocations (in a new shell) would update the global broo
 the currently open directory from broot. 
 A workflow would be to navigate to your directory of choice
 inside the global instance and then issuing 
-`cd $(broot/target/release/broot --send global --get-root)` in the shell (zsh/bash).
+`cd $(broot/target/release/broot --send GLOBAL_FM --get-root)` in the shell (zsh/bash).
 If your shell supports shortcut keys, you could map this command to a shortcut.
 
 
