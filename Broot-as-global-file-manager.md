@@ -2,11 +2,9 @@
 
 This document describes using broot as a global `ls` replacement and file navigator. This is a beta feature.
 
-This contribution page is authored and maintained by @asdf8dfafjk
-
 # Motivation
 
-Often the first thing one does after entering a directory in a terminal is running `ls` (and sometimes running `ls` <child-item>) to familiarize oneself with the directory. And of course, there are accompanying operations on files/directories. Broot can almost entirely remove the need for a manual issuance of `ls` command, and also makes param completion much, much faster.
+Often the first thing one does after entering a directory in a terminal is running `ls` (and sometimes running `ls` <child-item>) to familiarize oneself with the directory. Another common operation is typing out file or directory name on which to perform operation, somewhat made easier by tab completions. Broot can almost entirely remove the need for a manual issuance of `ls` command, and also makes file/directory name completion much faster. 
 
 # Setup 
 
@@ -58,7 +56,7 @@ Add these lines to your `zshrc`:
 ```
 get_broot_selection()
 {
-	BROOT_SELECTION=$(broot --send global --get-root)
+	BROOT_SELECTION=$(broot --send GLOBAL_FM --get-root)
 	BUFFER="$BUFFER $BROOT_SELECTION"
 }
 
@@ -67,9 +65,9 @@ zle -N get_broot_selection
 bindkey "^[^M" get_broot_selection
 ```
 
-Next hit alt-enter in terminal to see the current broot selection in terminal. 
+Next hit alt-enter in terminal which would insert the current broot selection at the end of current prompt.
 
-Note there is also a clipboard feature, behind compilation feature flag that allows you to use hit alt-c to copy full path from broot. The `get-root` feature is more flexible in certain situations, while also not requiring an explicit copy. 
+Note there is also a clipboard feature, behind compilation feature flag that allows you to use hit alt-c (configurable) to copy full path from broot. The `get-root` feature is more flexible in certain situations, while also not requiring an explicit copy. 
 
 # Demo
 
