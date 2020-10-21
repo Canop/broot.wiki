@@ -6,13 +6,13 @@ This contribution page is authored and maintained by @asdf8dfafjk
 
 # Motivation
 
-Often the first thing one does after entering a directory in a terminal is running ls (and sometimes running ls <child-item>) to familiarize oneself with the directory. Broot can remove the need for ls. 
+Often the first thing one does after entering a directory in a terminal is running `ls` (and sometimes running `ls` <child-item>) to familiarize oneself with the directory. And of course, there are accompanying operations on files/directories. Broot can almost entirely remove the need for a manual issuance of `ls` command, and also makes param completion much, much faster.
 
 # Setup 
 
 ## Broot 
 
-This setup works best with either multiple monitors or some other way to have a window always visible.
+This setup works best with either multiple monitors or some other way to have a window always visible. 
 
 * Build broot with the 'client-server' feature. `cargo build --release --features "client-server"`
 * Open a broot instance with the `listen` argument, thus-  `broot --listen GLOBAL_FM`. 
@@ -47,15 +47,33 @@ function cd()
 
 From here on, all `cd` invocations (in a new shell) would update the global broot instance for an instant overview.
 
-### File navigator replacement
+### Quick file/directory completion
 
-`broot` also supports a `--get-root` parameter which queries 
-the currently open directory from broot. 
-A workflow would be to navigate to your directory of choice
-inside the global instance and then issuing 
-`cd $(broot/target/release/broot --send GLOBAL_FM --get-root)` in the shell (zsh/bash).
-If your shell supports shortcut keys, you could map this command to a shortcut.
+The workflow would go like this- in the global instance, navigate to the file or directory you'd like to act on in your shell. Switch back to the shell window and hit a shortcut to enter the file/directory in terminal. There is often another use case where broot is currently in the last navigated directory and a new terminal can then be opened and the navigation to that directory can be quick. This relies on `broot`'s `--get-root` sub-feature of client-server feature. 
 
+#### zsh 
+
+Add these lines to your `zshrc`: 
+
+```
+get_broot_selection()
+{
+	BROOT_SELECTION=$(broot --send global --get-root)
+	BUFFER="$BUFFER $BROOT_SELECTION"
+}
+
+zle -N get_broot_selection
+
+bindkey "^[^M" get_broot_selection
+```
+
+Next hit alt-enter in terminal to see the current broot selection in terminal. 
+
+Note there is also a clipboard feature, behind compilation feature flag that allows you to use hit alt-c to copy full path from broot. The `get-root` feature is more flexible in certain situations. 
+
+# Demo
+
+[Demo Video](https://vimeo.com/470600748)
 
 # Current limitations 
 
