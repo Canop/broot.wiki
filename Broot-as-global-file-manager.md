@@ -69,7 +69,7 @@ bindkey "^[^M" get_broot_selection
 
 Next hit alt-enter in terminal to see the current broot selection in terminal. 
 
-Note there is also a clipboard feature, behind compilation feature flag that allows you to use hit alt-c to copy full path from broot. The `get-root` feature is more flexible in certain situations. 
+Note there is also a clipboard feature, behind compilation feature flag that allows you to use hit alt-c to copy full path from broot. The `get-root` feature is more flexible in certain situations, while also not requiring an explicit copy. 
 
 # Demo
 
