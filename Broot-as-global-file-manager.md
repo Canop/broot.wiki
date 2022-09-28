@@ -57,7 +57,8 @@ Add these lines to your `zshrc`:
 get_broot_selection()
 {
 	BROOT_SELECTION=$(broot --send GLOBAL_FM --get-root)
-	BUFFER="$BUFFER $BROOT_SELECTION"
+	LBUFFER+="$BROOT_SELECTION"
+    zle reset-prompt
 }
 
 zle -N get_broot_selection
